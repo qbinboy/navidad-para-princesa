@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Una pequeña Navidad para ti</title>
+<style>
+:root{--wine:#7d2638;--cream:#fff8ed;--gold:#d6ad69;--green:#294c3d;--ink:#49353a}
+*{box-sizing:border-box}body{margin:0;background:#f7eee4;color:var(--ink);font-family:Georgia,serif}
+button{font:inherit;cursor:pointer}.topline{height:8px;background:linear-gradient(90deg,var(--green),var(--gold),var(--wine),var(--gold),var(--green))}
+header{text-align:center;padding:68px 20px 52px;background:radial-gradient(ellipse at top,#fffdf8,#f5e8dc 70%,#ead7c7)}
+.kicker,.eyebrow{font:11px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#9b6b55}
+h1{font-size:clamp(38px,7vw,68px);font-weight:normal;color:var(--wine);margin:18px 0 12px}.subtitle,.intro{font-size:17px;line-height:1.8;max-width:650px;margin:0 auto;color:#765f58}
+button.primary{border:0;background:var(--wine);color:white;padding:15px 26px;margin-top:25px;box-shadow:0 7px 18px #7d26382b}
+.music{position:fixed;right:14px;top:14px;z-index:8;border:1px solid #dfc9ae;background:#fffaf0;color:var(--wine);border-radius:30px;padding:10px 14px;font:12px Arial}
+main{max-width:960px;margin:auto;padding:15px 20px 65px}.section{text-align:center;margin:60px auto}
+h2{font-size:clamp(28px,4vw,40px);font-weight:normal;color:var(--wine);margin:12px 0}
+.envelopes,.wishes{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:28px}
+.envelope{background:#fffaf2;border:1px solid #ead8c3;padding:23px 15px;min-height:165px;box-shadow:0 8px 22px #765f5810;color:var(--ink)}
+.envelope:hover{transform:translateY(-4px)}.symbol{font-size:32px}.envelope h3{font-weight:normal;color:var(--wine);margin:10px 0}
+.letter{display:none;text-align:left;background:#fffdf8;border:1px solid #e7d6c4;padding:25px 28px;margin:16px auto 0;max-width:680px;line-height:1.9;white-space:pre-line}
+.letter.show{display:block;animation:fade .35s}@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.photo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:28px}
+.photo{background:#fff;padding:9px 9px 16px;box-shadow:0 8px 20px #60432b18;transform:rotate(var(--tilt))}
+.photo img{width:100%;height:230px;object-fit:cover;display:block}.photo span{display:block;padding-top:11px;font-size:14px;color:#795c53}
+.wish{background:#fdf8ef;border:1px solid #e9d9c5;padding:22px 15px;line-height:1.7;color:#765b50}.wish b{display:block;color:var(--wine);font-size:19px;font-weight:normal;margin-bottom:7px}
+.gift-wrap{margin:25px auto 0;max-width:700px;background:linear-gradient(145deg,#fffaf1,#f0dfcf);border:1px solid #e5d0b7;padding:30px 18px}
+.gift{display:block;font-size:75px;animation:bob 2s infinite ease-in-out}@keyframes bob{50%{transform:translateY(-7px)}}
+.video-area{display:none;margin:22px auto 0;max-width:800px;background:#211719;padding:10px}.video-area.show{display:block;animation:fade .5s}
+video{width:100%;max-height:65vh;background:#090909}.video-caption{color:#fff4e5;padding:15px;line-height:1.7}
+footer{text-align:center;padding:35px 15px 50px;color:#967b6c}.heart{color:var(--wine);font-size:22px}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}.flake{position:absolute;top:-15px;color:white;opacity:.8;animation:fall linear infinite;text-shadow:0 0 5px #aaa}
+@keyframes fall{to{transform:translateY(110vh) translateX(30px) rotate(180deg)}}
+@media(max-width:680px){.envelopes,.wishes{grid-template-columns:1fr}.photo-grid{grid-template-columns:repeat(2,1fr)}.photo img{height:215px}}
+</style></head><body>
+<div class="topline"></div><div class="snow" id="snow"></div>
+<button class="music" id="musicBtn">♫ Activar música</button><audio id="bgMusic" src="archivos/snowy.mp3" loop preload="auto"></audio>
+<header><div class="kicker">24 de diciembre · Un detalle hecho con cariño</div>
+<h1>Una pequeña Navidad<br>para ti</h1>
+<p class="subtitle">Para mi princesa, porque incluso estando lejos quería encontrar una forma de hacerte llegar un pedacito de mi cariño.</p>
+<button class="primary" id="enterBtn">Abrir esta pequeña sorpresa</button></header>
+<main id="content">
+<section class="section"><div class="eyebrow">Unas palabras para ti</div><h2>El buzón de Navidad</h2>
+<p class="intro">Te dejé tres sobres. Puedes abrirlos en el orden que quieras. Son algunas cositas que quería decirte.</p>
+<div class="envelopes">
+<button class="envelope" data-letter="letter1"><span class="symbol">✉</span><h3>Para esta Navidad</h3><small>Una cartita para ti</small></button>
+<button class="envelope" data-letter="letter2"><span class="symbol">♡</span><h3>Una cosita más</h3><small>Algo que quiero que sepas</small></button>
+<button class="envelope" data-letter="letter3"><span class="symbol">☆</span><h3>Para nuestro futuro</h3><small>Un deseo de los dos</small></button></div>
+<article class="letter" id="letter1">Mi niña,
+
+Feliz Navidad. ❤️
+
+Me habría encantado poder estar cerquita de ti hoy, darte un abrazo y compartir todas esas pequeñas cosas que parecen sencillas, pero que contigo serían especiales.
+
+Como no puedo hacerlo todavía, quise preparar esto con mis propias manos y dedicarte un ratito de mi tiempo. Espero que al recorrer esta página sientas todo el cariño con el que la hice.
+
+Te amo mucho, mi reina.</article>
+<article class="letter" id="letter2">Quiero que sepas que no necesito que todos nuestros momentos sean perfectos para valorar lo que tenemos. Me gustan también nuestras bobadas, las conversaciones inesperadas, jugar juntos y esas pequeñas cosas que terminan convirtiéndose en recuerdos.
+
+Gracias por ser parte de mi vida, princesa. ❤️</article>
+<article class="letter" id="letter3">Tengo muchos planes sencillos que me hacen ilusión: cocinar algo contigo, ver películas juntitos, jugar hasta tarde, salir a caminar y celebrar Navidad en el mismo lugar.
+
+No sé cuándo podremos cumplir cada uno, pero me gusta imaginar que algún día esta distancia será solamente algo que recordaremos.</article></section>
+<section class="section"><div class="eyebrow">Un rinconcito para ti</div><h2>Unas fotos tuyas</h2>
+<p class="intro">No quise llenar esto de imágenes inventadas. Preferí guardar aquí algunas de tus fotos reales, porque quería que estuvieras presente en este pequeño regalo.</p>
+<div class="photo-grid">
+<div class="photo" style="--tilt:-2deg"><img src="archivos/giselita_1.webp" alt="Gisela"><span>Mi niña bonita ♡</span></div>
+<div class="photo" style="--tilt:1.5deg"><img src="archivos/giselita_2.webp" alt="Gisela"><span>Una de mis sonrisas favoritas</span></div>
+<div class="photo" style="--tilt:-1deg"><img src="archivos/giselita_3.webp" alt="Gisela"><span>Mi princesa</span></div>
+<div class="photo" style="--tilt:2deg"><img src="archivos/giselita_4.webp" alt="Gisela"><span>Siempre tan preciosa</span></div></div></section>
+<section class="section"><div class="eyebrow">Pequeños planes pendientes</div><h2>Cosas que quiero vivir contigo</h2>
+<p class="intro">No son regalos que se envuelvan. Son momentos que me gustaría que algún día podamos compartir.</p>
+<div class="wishes"><div class="wish"><b>☕ Una tarde tranquila</b>Preparar algo rico, sentarnos juntos y hablar de cualquier cosa.</div>
+<div class="wish"><b>🎬 Una noche de películas</b>Elegir una película, acomodarnos y quedarnos dormidos a mitad si nos da sueño.</div>
+<div class="wish"><b>🎄 Una Navidad juntitos</b>Decorar, reírnos, escuchar música y no tener que despedirnos por una llamada.</div></div></section>
+<section class="section" id="lastGift"><div class="eyebrow">Hay algo más para ti</div><h2>Tu último regalito</h2>
+<p class="intro">Guardé una última sorpresa. Cuando estés lista, abre la cajita.</p>
+<div class="gift-wrap"><span class="gift" id="giftIcon">🎁</span><button class="primary" id="openGift">Abrir mi regalo</button>
+<div class="video-area" id="videoArea"><video id="myVideo" controls playsinline preload="metadata"><source src="archivos/sorpresa_piano.mp4" type="video/mp4"></video>
+<div class="video-caption">Esto lo preparé para ti, mi reina. No soy un pianista, pero quería aprender un pedacito de esta canción y regalarte algo hecho por mí. ❤️</div></div></div></section>
+</main><footer>Hecho con cariño, especialmente para ti.<div class="heart">♥</div>Feliz Navidad, princesa.</footer>
+<script>
+const snow=document.getElementById('snow');for(let i=0;i<38;i++){let f=document.createElement('span');f.className='flake';f.textContent='❄';f.style.left=Math.random()*100+'%';f.style.animationDuration=(7+Math.random()*10)+'s';f.style.animationDelay=(-Math.random()*15)+'s';f.style.fontSize=(8+Math.random()*10)+'px';snow.appendChild(f)}
+const audio=document.getElementById('bgMusic'),musicBtn=document.getElementById('musicBtn');let playing=false;
+async function toggleMusic(){if(!playing){try{await audio.play();playing=true;musicBtn.textContent='♫ Pausar música'}catch(e){musicBtn.textContent='♫ Toca para reproducir'}}else{audio.pause();playing=false;musicBtn.textContent='♫ Reanudar música'}}
+musicBtn.addEventListener('click',toggleMusic);document.getElementById('enterBtn').addEventListener('click',()=>{document.getElementById('content').scrollIntoView({behavior:'smooth'});if(!playing)toggleMusic()});
+document.querySelectorAll('[data-letter]').forEach(btn=>btn.addEventListener('click',()=>{let t=document.getElementById(btn.dataset.letter);document.querySelectorAll('.letter').forEach(x=>{if(x!==t)x.classList.remove('show')});t.classList.toggle('show')}));
+document.getElementById('openGift').addEventListener('click',()=>{let a=document.getElementById('videoArea');a.classList.add('show');document.getElementById('giftIcon').textContent='💝';document.getElementById('openGift').textContent='Tu sorpresa está aquí';a.scrollIntoView({behavior:'smooth',block:'center'})});
+</script></body></html>
